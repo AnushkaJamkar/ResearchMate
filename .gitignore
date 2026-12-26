@@ -10,3 +10,11 @@ __pycache__/
 
 # VS Code settings
 .vscode/
+# Local PDF documents
+*.pdf
+
+# Local vector database
+chroma_db/
+
+# Local AI models
+models/
