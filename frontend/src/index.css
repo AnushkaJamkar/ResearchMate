@@ -1,0 +1,135 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Lora:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #E5DFD3;
+  --color-linen: #D5CFC2;
+  --color-forest: #4B5D48;
+  --color-sage: #CDD4C0;
+  --color-sand: #D8CBB7;
+  --color-ink: #383D34;
+  --color-muted: #626458;
+  --color-edge: #C6BFB1;
+  --color-input: #DAD5C9;
+
+  --font-sans: "DM Sans", sans-serif;
+  --font-serif: "Lora", Georgia, serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #E5DFD3;
+  color: #383D34;
+  font-family: "DM Sans", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: "Lora", Georgia, serif;
+}
+
+button, input, textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button, a, input, textarea {
+  transition: all 0.2s ease;
+}
+
+::selection {
+  background: #BFC9B2;
+  color: #383D34;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #B8B4A6;
+  border-radius: 10px;
+}
+.research-answer {
+  font-size: 15px;
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+}
+
+.research-answer p {
+  margin-bottom: 14px;
+}
+
+.research-answer h1,
+.research-answer h2,
+.research-answer h3 {
+  font-weight: 600;
+  margin-top: 24px;
+  margin-bottom: 12px;
+}
+
+.research-answer h2 {
+  font-size: 22px;
+}
+
+.research-answer h3 {
+  font-size: 18px;
+}
+
+.research-answer ul {
+  list-style: disc;
+  padding-left: 24px;
+  margin-bottom: 16px;
+}
+
+.research-answer ol {
+  list-style: decimal;
+  padding-left: 24px;
+  margin-bottom: 16px;
+}
+
+.research-answer li {
+  margin-bottom: 8px;
+}
+
+.research-answer strong {
+  font-weight: 600;
+}
+
+.research-answer code {
+  font-family: "JetBrains Mono", monospace;
+  background: #D5CFC2;
+  padding: 2px 5px;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+.research-answer pre {
+  background: #D5CFC2;
+  padding: 16px;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin: 16px 0;
+}
+
+.research-answer .katex-display {
+  overflow-x: auto;
+  padding: 10px 0;
+}
+
+.research-answer blockquote {
+  border-left: 3px solid #4B5D48;
+  padding-left: 16px;
+  color: #626458;
+  margin: 16px 0;
+}
