@@ -1,163 +1,189 @@
+# ResearchMate AI
 
-# ResearchMate
+An AI-powered document research assistant that helps users explore, understand, and retrieve information from PDF documents using Retrieval-Augmented Generation (RAG).
 
-An AI-powered document intelligence and research assistant designed to simplify document analysis, information retrieval, and research workflows using Retrieval-Augmented Generation (RAG).
+> Good questions lead to better understanding.
 
-**Project Status: Active Development**
+## Project Status
 
-## Overview
+Working full-stack prototype — actively under development.
 
-ResearchMate aims to enable users to upload PDF documents, retrieve relevant information, generate summaries, and ask contextual questions with source citations.
+## Features
 
-The document preprocessing pipeline is currently implemented and tested.
-
-## Implemented Features
-
-- PDF file validation
-- Page-wise text extraction
-- Corrupted PDF error handling
-- Encrypted PDF detection
-- Empty page detection
-- Text cleaning and whitespace normalization
+- PDF text extraction and preprocessing
 - Overlapping text chunking
-- Page-level metadata preservation
-- Sequential chunk identification
-- Modular Python architecture
-
-## Current Architecture
-
-```mermaid
-flowchart TD
-    A[PDF Document] --> B[File Validation]
-    B --> C[Text Extraction]
-    C --> D[Text Cleaning]
-    D --> E[Overlapping Chunking]
-    E --> F[Chunk Metadata]
-    F -. Planned .-> G[Embeddings]
-    G -.-> H[Vector Database]
-    H -.-> I[Semantic Retrieval]
-    I -.-> J[LLM Response]
-```
-
-## Processing Results
-
-The preprocessing pipeline was tested on a large PDF document.
-
-| Metric | Result |
-|---|---:|
-| Total pages | 1,152 |
-| Pages with extracted text | 1,150 |
-| Empty pages | 1 |
-| Failed pages | 1 |
-| Generated chunks | 7,361 |
-| Non-empty extraction rate | 99.83% |
-
-The extraction rate represents pages with non-empty extracted text, not text accuracy.
+- Semantic embeddings using Sentence Transformers
+- Persistent vector storage using ChromaDB
+- Cosine similarity-based document retrieval
+- Gemini-powered answer generation
+- Document-grounded answers with source references
+- Relevance filtering for unrelated questions
+- FastAPI REST API
+- React-based research workspace
+- Markdown and mathematical expression rendering
+- Retrieved source cards with page numbers
+- Response-time reporting
+- Custom reading-focused interface
 
 ## Technology Stack
 
-### Currently Implemented
+| Layer | Technologies |
+|---|---|
+| Frontend | React, Vite, Tailwind CSS |
+| Backend | Python, FastAPI, Uvicorn |
+| Embeddings | Sentence Transformers, MiniLM |
+| Vector Database | ChromaDB |
+| Generative AI | Google Gemini |
+| PDF Processing | PyPDF |
+| Similarity Search | NumPy, Scikit-learn |
+| Version Control | Git, GitHub |
 
-- Python
-- PyPDF
-- Pathlib
-- Git and GitHub
+## System Architecture
 
-### Planned Technologies
-
-- Sentence Transformers
-- ChromaDB
-- Large Language Models
-- FastAPI
-- Streamlit
-- Pytest
-
-## Project Structure
-
-```text
-ResearchMate/
-├── pdf_reader.py
-├── text_cleaner.py
-├── text_chunker.py
-├── document_processor.py
-├── requirements.txt
-├── .gitignore
-└── README.md
+```mermaid
+flowchart TD
+    A[PDF Document] --> B[Text Extraction]
+    B --> C[Text Cleaning]
+    C --> D[Overlapping Chunking]
+    D --> E[Embedding Generation]
+    E --> F[ChromaDB]
+    G[React Workspace] --> H[FastAPI]
+    H --> I[Query Processing]
+    I --> J[Semantic Retrieval]
+    F --> J
+    J --> K[Context Builder]
+    K --> L[Prompt Builder]
+    L --> M[Gemini LLM]
+    M --> N[Answer and Source Metadata]
+    N --> G
 ```
 
-## Installation
+## Development Benchmark
 
-Clone the repository:
+During local development, ResearchMate was tested with a large PDF document.
+
+| Metric | Observed Result |
+|---|---:|
+| Total PDF pages | 1,152 |
+| Successfully extracted nonempty pages | 1,150 |
+| Empty pages | 1 |
+| Failed pages | 1 |
+| Generated chunks | 7,361 |
+| Embedding dimensions | 384 |
+| Example query response time | 1.83–4.29 seconds |
+
+These are preliminary local development measurements, not formal performance or accuracy benchmarks.
+
+## Getting Started
+
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/AnushkaJamkar/ResearchMate.git
 cd ResearchMate
 ```
 
-Create a virtual environment:
+### 2. Configure the Python environment
 
 ```bash
-python -m venv .venv
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
 ```
 
-Activate the environment on Windows:
+### 3. Configure Gemini
 
-```powershell
-.\.venv\Scripts\Activate.ps1
-```
+Create a `.env` file using `.env.example` as a reference and provide your own Gemini API key.
 
-Install dependencies:
+### 4. Index a document
+
+Place an authorized PDF named `sample.pdf` in the project root.
 
 ```bash
-python -m pip install -r requirements.txt
+python document_embedder.py
 ```
 
-## Usage
-
-Place your own PDF document inside the project directory.
-
-Run:
+Enter `sample.pdf` when prompted.
 
 ```bash
-python document_processor.py
+python migrate_to_chroma.py
 ```
 
-Enter the PDF filename when prompted.
+### 5. Start the backend
 
-The application generates overlapping text chunks with page numbers and chunk IDs.
+```bash
+python -m uvicorn api:app --host 127.0.0.1 --port 8000
+```
 
-## Development Roadmap
+API documentation: http://localhost:8000/docs
 
-- [x] Project environment setup
-- [x] PDF validation and extraction
-- [x] Exception handling
-- [x] Text preprocessing
-- [x] Overlapping text chunking
-- [x] Chunk metadata
-- [ ] Embedding generation
-- [ ] Vector database integration
-- [ ] Semantic search
-- [ ] Contextual question answering
-- [ ] Document summarization
-- [ ] Source citations
-- [ ] REST API development
-- [ ] Interactive user interface
-- [ ] Automated testing
-- [ ] Deployment
+### 6. Start the frontend
+
+In a separate terminal:
+
+```bash
+cd frontend
+npm ci
+npm run dev
+```
+
+Open http://localhost:5173.
+
+## API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/` | API status |
+| GET | `/health` | Backend status and indexed chunk count |
+| POST | `/ask` | Submit a research question |
+
+Example request:
+
+```json
+{
+  "question": "What is breadth-first search?"
+}
+```
 
 ## Current Limitations
 
-- Scanned documents require future OCR support.
-- Encrypted PDFs are currently rejected.
-- Chunking is word-based rather than token-based.
-- Semantic retrieval and LLM integration are not yet implemented.
+- Documents must currently be indexed through the command line.
+- The frontend document library is not yet dynamic.
+- Conversation history is not persisted.
+- Scanned PDFs requiring OCR are not supported.
+- Source citation correctness has not been formally evaluated.
+- Retrieved document excerpts are sent to the configured Gemini API.
+- Authentication and production deployment are not yet implemented.
+
+## Development Roadmap
+
+- [x] PDF processing pipeline
+- [x] Text chunking
+- [x] Embedding generation
+- [x] Semantic search
+- [x] ChromaDB integration
+- [x] RAG pipeline
+- [x] Gemini integration
+- [x] FastAPI backend
+- [x] React frontend
+- [x] Custom UI theme
+- [ ] Dynamic PDF upload
+- [ ] Multiple document support
+- [ ] Document management
+- [ ] Interactive source citations
+- [ ] Persistent conversation history
+- [ ] Document summarization
+- [ ] Automated testing
+- [ ] Production deployment
 
 ## Author
 
 **Anushka Jamkar**
 
-M.Sc. Computer Science Student
-
-Interested in Software Engineering, Artificial Intelligence, and Backend Development.
+M.Sc. Computer Science | Software Development | Artificial Intelligence
 
 GitHub: https://github.com/AnushkaJamkar
+
+---
+
+ResearchMate is an independent learning and software engineering project exploring practical applications of Retrieval-Augmented Generation.
